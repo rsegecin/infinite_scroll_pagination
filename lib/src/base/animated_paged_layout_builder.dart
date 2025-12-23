@@ -7,6 +7,7 @@ import 'package:infinite_scroll_pagination/src/base/paged_child_builder_delegate
 import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/animated_paging_state.dart';
 import 'package:infinite_scroll_pagination/src/core/animated_paging_status.dart';
+import 'package:infinite_scroll_pagination/src/core/extensions.dart';
 
 import 'package:infinite_scroll_pagination/src/defaults/first_page_error_indicator.dart';
 import 'package:infinite_scroll_pagination/src/defaults/first_page_progress_indicator.dart';

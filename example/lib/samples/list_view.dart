@@ -85,7 +85,14 @@ class _ListViewScreenState extends State<ListViewScreen> {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {
-            _pagingController.addItem(Photo(id: 100, title: 'Test', url: 'https://picsum.photos/200/300', albumId: 1, thumbnail: 'https://picsum.photos/200/300', width: 200, height: 300));
+            _pagingController.addItem(Photo(
+                id: 100,
+                title: 'Test',
+                url: 'https://picsum.photos/200/300',
+                albumId: 1,
+                thumbnail: 'https://picsum.photos/200/300',
+                width: 200,
+                height: 300));
           },
           child: const Icon(Icons.add),
         ),
@@ -109,10 +116,8 @@ class _ListViewScreenState extends State<ListViewScreen> {
                         return ImageListTile(
                             key: ValueKey(item.id), item: item);
                       },
-                      firstPageErrorIndicatorBuilder: (context) =>
-                          Container(),
-                      newPageErrorIndicatorBuilder: (context) =>
-                          Container(),
+                      firstPageErrorIndicatorBuilder: (context) => Container(),
+                      newPageErrorIndicatorBuilder: (context) => Container(),
                     ),
                   );
                 },
