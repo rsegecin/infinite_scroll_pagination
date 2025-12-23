@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:infinite_scroll_pagination/src/base/paged_child_builder_delegate.dart';
+import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/extensions.dart';
 
 import 'package:infinite_scroll_pagination/src/defaults/first_page_error_indicator.dart';
@@ -13,9 +14,6 @@ import 'package:infinite_scroll_pagination/src/defaults/no_items_found_indicator
 import 'package:infinite_scroll_pagination/src/core/paging_state.dart';
 import 'package:infinite_scroll_pagination/src/core/paging_status.dart';
 import 'package:sliver_tools/sliver_tools.dart';
-
-/// Called to request a new page of data.
-typedef NextPageCallback = VoidCallback;
 
 typedef CompletedListingBuilder = Widget Function(
   BuildContext context,
@@ -37,9 +35,6 @@ typedef LoadingListingBuilder = Widget Function(
   int itemCount,
   WidgetBuilder newPageProgressIndicatorBuilder,
 );
-
-/// The Flutter layout protocols supported by [PagedLayoutBuilder].
-enum PagedLayoutProtocol { sliver, box }
 
 /// Facilitates creating infinitely scrolled paged layouts.
 ///

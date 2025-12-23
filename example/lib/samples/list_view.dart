@@ -1,6 +1,5 @@
 import 'package:infinite_example/remote/item.dart';
 import 'package:infinite_example/remote/api.dart';
-import 'package:infinite_example/common/error.dart';
 import 'package:infinite_example/common/list_tile.dart';
 import 'package:infinite_example/common/search_appbar.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +20,7 @@ class _ListViewScreenState extends State<ListViewScreen> {
   /// This is a robust inbuilt way to store your pagination state.
   /// The controller can also be used in multiple Paged layouts simultaneously,
   /// to share their state.
-  late final _pagingController = PagingController<int, Photo>(
+  late final _pagingController = AnimatedPagingController<int, Photo>(
     getNextPageKey: (state) {
       // This convenience getter checks if the last returned page is empty.
       // You can replace this with a check if the last page has returned less items than expected,
@@ -30,7 +29,14 @@ class _ListViewScreenState extends State<ListViewScreen> {
       // This convenience getter increments the page key by 1, assuming keys start at 1.
       return state.nextIntPageKey;
     },
-    fetchPage: (pageKey) => RemoteApi.getPhotos(pageKey, search: _searchTerm),
+    fetchPage: (pageKey) async {
+      print('fetchPage: $pageKey');
+      final photos = await RemoteApi.getPhotos(pageKey, search: _searchTerm);
+
+      print('photos: ${photos.length}');
+
+      return photos;
+    },
   );
 
   @override
@@ -77,34 +83,41 @@ class _ListViewScreenState extends State<ListViewScreen> {
           searchTerm: _searchTerm,
           onSearch: _updateSearchTerm,
         ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            _pagingController.addItem(Photo(id: 100, title: 'Test', url: 'https://picsum.photos/200/300', albumId: 1, thumbnail: 'https://picsum.photos/200/300', width: 200, height: 300));
+          },
+          child: const Icon(Icons.add),
+        ),
         body: RefreshIndicator(
           onRefresh: () async => _pagingController.refresh(),
 
           /// The [PagingListener] is a widget that listens to the controller and
           /// rebuilds the UI based on the state of the controller.
           /// Its the easiest way to bind your controller to a Paged layout.
-          child: PagingListener(
-            controller: _pagingController,
-            builder: (context, state, fetchNextPage) =>
-
-                /// Paged layouts rely on a [PagingState] and a [fetchNextPage] function.
-                PagedListView<int, Photo>.separated(
-              state: state,
-              fetchNextPage: fetchNextPage,
-              itemExtent: 48,
-              builderDelegate: PagedChildBuilderDelegate(
-                animateTransitions: true,
-                itemBuilder: (context, item, index) => ImageListTile(
-                  key: ValueKey(item.id),
-                  item: item,
-                ),
-                firstPageErrorIndicatorBuilder: (context) =>
-                    CustomFirstPageError(pagingController: _pagingController),
-                newPageErrorIndicatorBuilder: (context) =>
-                    CustomNewPageError(pagingController: _pagingController),
+          child: CustomScrollView(
+            slivers: [
+              AnimatedPagingListener(
+                controller: _pagingController,
+                builder: (context, state, fetchNextPage) {
+                  return PagedAnimatedSliverList<int, Photo>(
+                    state: state,
+                    fetchNextPage: fetchNextPage,
+                    builderDelegate: AnimatedPagedChildBuilderDelegate(
+                      animateTransitions: true,
+                      itemBuilder: (context, item, index, animation) {
+                        return ImageListTile(
+                            key: ValueKey(item.id), item: item);
+                      },
+                      firstPageErrorIndicatorBuilder: (context) =>
+                          Container(),
+                      newPageErrorIndicatorBuilder: (context) =>
+                          Container(),
+                    ),
+                  );
+                },
               ),
-              separatorBuilder: (context, index) => const Divider(),
-            ),
+            ],
           ),
         ),
       );

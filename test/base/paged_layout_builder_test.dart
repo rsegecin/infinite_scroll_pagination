@@ -24,7 +24,7 @@ void main() {
         'a FirstPageProgressIndicator widget is shown.', (tester) async {
       // given
       final builderDelegate = PagedChildBuilderDelegate<int>(
-        itemBuilder: (_, __, ___) => Container(),
+        itemBuilder: (_, __, ___, ____) => Container(),
       );
 
       // when

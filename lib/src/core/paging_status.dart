@@ -1,15 +1,6 @@
+import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/extensions.dart';
 import 'package:infinite_scroll_pagination/src/core/paging_state.dart';
-
-/// All possible status for a pagination.
-enum PagingStatus {
-  noItemsFound,
-  loadingFirstPage,
-  firstPageError,
-  ongoing,
-  subsequentPageError,
-  completed,
-}
 
 /// Extension methods for [PagingState] to determine the current status.
 extension PagingStatusExtension on PagingState {

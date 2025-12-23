@@ -1,16 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/paging_state.dart';
-
-/// A callback to get the next page key.
-/// If this function returns `null`, it indicates that there are no more pages to load.
-typedef NextPageKeyCallback<PageKeyType, ItemType> = PageKeyType? Function(
-    PagingState<PageKeyType, ItemType> state);
-
-/// A callback to fetch a page.
-typedef FetchPageCallback<PageKeyType, ItemType> = FutureOr<List<ItemType>>
-    Function(PageKeyType pageKey);
 
 /// A controller to handle a [PagingState].
 ///
