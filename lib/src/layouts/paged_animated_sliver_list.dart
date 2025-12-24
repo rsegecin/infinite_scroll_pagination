@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/animated_paging_state.dart';
 
 class PagedAnimatedSliverList<PageKeyType, ItemType> extends StatelessWidget {
+  final GlobalKey<SliverAnimatedListState>? animatedListKey;
+
   final AnimatedPagingState<PageKeyType, ItemType> state;
 
   /// Matches [PagedLayoutBuilder.fetchNextPage].
@@ -50,6 +51,7 @@ class PagedAnimatedSliverList<PageKeyType, ItemType> extends StatelessWidget {
     this.prototypeItem,
     this.semanticIndexCallback,
     this.shrinkWrapFirstPageIndicators = false,
+    this.animatedListKey,
   });
 
   @override
@@ -101,7 +103,7 @@ class PagedAnimatedSliverList<PageKeyType, ItemType> extends StatelessWidget {
     WidgetBuilder? statusIndicatorBuilder,
   ) {
     return SliverAnimatedList(
-      key: GlobalKey<SliverAnimatedListState>(),
+      key: animatedListKey,
       initialItemCount: itemCount,
       itemBuilder: (context, index, animation) => itemBuilder(context, index, animation),
     );

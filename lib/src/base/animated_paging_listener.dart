@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/animated_paging_state.dart';
 
 class AnimatedPagingListener<PageKeyType, ItemType> extends StatelessWidget {

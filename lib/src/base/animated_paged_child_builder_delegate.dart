@@ -4,7 +4,7 @@ typedef AnimatedItemWidgetBuilder<ItemType> = Widget Function(
   BuildContext context,
   ItemType item,
   int index, 
-  Animation<double>? animation,
+  Animation<double> animation,
   );
 
 /// Supplies builders for the visual components of paged views.

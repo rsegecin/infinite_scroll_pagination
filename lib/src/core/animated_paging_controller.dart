@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:infinite_scroll_pagination/src/base/common.dart';
 import 'package:infinite_scroll_pagination/src/core/animated_paging_state.dart';
@@ -19,6 +20,7 @@ class AnimatedPagingController<PageKeyType, ItemType>
     AnimatedPagingState<PageKeyType, ItemType>? value,
     required AnimatedNextPageKeyCallback<PageKeyType, ItemType> getNextPageKey,
     required FetchPageCallback<PageKeyType, ItemType> fetchPage,
+    this.animatedListKey,
   })  : _getNextPageKey = getNextPageKey,
         _fetchPage = fetchPage,
         super(
@@ -32,6 +34,7 @@ class AnimatedPagingController<PageKeyType, ItemType>
   /// The function to fetch a page.
   final FetchPageCallback<PageKeyType, ItemType> _fetchPage;
 
+  final GlobalKey<SliverAnimatedListState>? animatedListKey;
   /// Keeps track of the current operation.
   /// If the operation changes during its execution, the operation is cancelled.
   ///
@@ -120,7 +123,6 @@ class AnimatedPagingController<PageKeyType, ItemType>
       value = value.copyWith(hasNextPage: false);
       return;
     }
-
     value = value.copyWith(
       pages: [
         [item],

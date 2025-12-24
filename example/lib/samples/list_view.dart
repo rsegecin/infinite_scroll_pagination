@@ -14,7 +14,7 @@ class ListViewScreen extends StatefulWidget {
 
 class _ListViewScreenState extends State<ListViewScreen> {
   String? _searchTerm;
-
+  final GlobalKey<SliverAnimatedListState> _animatedListKey = GlobalKey<SliverAnimatedListState>();
   /// This example uses a [PagingController] to manage the paging state.
   ///
   /// This is a robust inbuilt way to store your pagination state.
@@ -37,6 +37,7 @@ class _ListViewScreenState extends State<ListViewScreen> {
 
       return photos;
     },
+    animatedListKey: _animatedListKey,
   );
 
   @override
@@ -110,11 +111,15 @@ class _ListViewScreenState extends State<ListViewScreen> {
                   return PagedAnimatedSliverList<int, Photo>(
                     state: state,
                     fetchNextPage: fetchNextPage,
+                    animatedListKey: _animatedListKey,
                     builderDelegate: AnimatedPagedChildBuilderDelegate(
                       animateTransitions: true,
                       itemBuilder: (context, item, index, animation) {
-                        return ImageListTile(
-                            key: ValueKey(item.id), item: item);
+                        return SizeTransition(
+                          sizeFactor: animation,
+                          child: ImageListTile(
+                              key: ValueKey(item.id), item: item),
+                        );
                       },
                       firstPageErrorIndicatorBuilder: (context) => Container(),
                       newPageErrorIndicatorBuilder: (context) => Container(),

@@ -250,7 +250,7 @@ class _PagedLayoutBuilderState<PageKeyType, ItemType>
     int index,
     List<ItemType> itemList,
     bool hasNextPage,
-    Animation<double>? animation,
+    Animation<double> animation,
   ) {
     if (!_hasRequestedNextPage) {
       final maxIndex = max(0, itemList.length - 1);
